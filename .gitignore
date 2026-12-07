@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs & Runtime
+logs/
+*.log
+npm-debug.log*
+
+# Testing & Coverage
+coverage/
+.vitest/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
