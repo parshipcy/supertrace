@@ -20,7 +20,8 @@ const config = {
   },
 
   rabbitmq: {
-    url: process.env.RABBITMQ_URL || "amqp://supertrace:supertrace12@localhost:5672/supertrace-vhost",
+    url:
+      process.env.RABBITMQ_URL || "amqp://supertrace:supertrace12@localhost:5672/supertrace-vhost",
     queue: process.env.RABBITMQ_QUEUE || "supertrace_queue",
     // Env vars are strings; only the literal "true" enables publisher confirms
     publisherConfirm: process.env.RABBITMQ_PUBLISHER_CONFIRM === "true",
