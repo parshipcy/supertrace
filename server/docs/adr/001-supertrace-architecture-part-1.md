@@ -1,4 +1,4 @@
-# ADR-001: API Monitoring System Architecture (part 1)
+# ADR-001: Supertrace System Architecture (part 1)
 
 - **Status:** Accepted
 - **Decision:** Use an asynchronous, event-driven architecture to ingest, process, and analyze API activity for multiple tenants.
