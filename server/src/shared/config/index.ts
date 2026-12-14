@@ -1,6 +1,6 @@
 /** Central app settings: reads process.env (via .env) with local dev fallbacks. */
 import dotenv from "dotenv";
-dotenv.config(); // Must run before any process.env access below
+dotenv.config();
 
 const config = {
   node_env: process.env.NODE_ENV || "development",
@@ -38,7 +38,7 @@ const config = {
     windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || "900000", 10), // 15 minutes
     max: parseInt(process.env.RATE_LIMIT_MAX || "1000", 10), // requests per window per client
   },
-} as const; // Narrow types for Config export and safer imports
+} as const;
 
 export type Config = typeof config;
 export default config;

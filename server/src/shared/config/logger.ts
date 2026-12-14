@@ -1,4 +1,4 @@
-/** Shared Pino logger: files always, pretty console in non-production. */
+/** Pino logger: files always, pretty console in non-production. */
 import fs from "node:fs";
 import path from "node:path";
 import pino, { type TransportTargetOptions } from "pino";
@@ -22,7 +22,7 @@ const targets: TransportTargetOptions[] = [
 ];
 
 if (!isProd) {
-  // human readable terminal output; skip in production(JSON files are enough)
+  // Human-readable terminal output; skip in production (JSON files are enough)
   targets.push({
     target: "pino-pretty",
     options: {
@@ -35,7 +35,7 @@ if (!isProd) {
 
 const logger = pino(
   {
-    level: isProd ? "info" : "debug", // quieter in prod; extra debug lines while developing
+    level: isProd ? "info" : "debug",
     base: { service: "supertrace" }, // attached to every log so this app is identifiable
     timestamp: pino.stdTimeFunctions.isoTime,
   },
