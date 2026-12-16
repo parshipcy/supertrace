@@ -68,7 +68,7 @@ class PostgresConnection {
 
   /** Ends the pool. No-op if already closed. Rethrows if `end()` fails. */
   async disconnect() {
-    if(!this.pool) return;
+    if (!this.pool) return;
     await this.pool.end();
     this.pool = null;
     logger.info("PostgreSQL connection pool disconnected");
